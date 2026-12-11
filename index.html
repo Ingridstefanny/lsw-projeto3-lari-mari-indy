@@ -5,39 +5,52 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Limake Store</title>
-    <link rel="stylesheet" href="css.css">
-    <script src="js/app.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
     <header>
         <h1>Limake Store</h1>
+        <button type="button" id="bnt-tema">Trocar tema</button>
     </header>
-    <form action="/enviar" id="form-cadastro">
-        <label for="nome">Produto:</label>
-        <input type="text" id="produto" name="produto" required>
-        <label for="preco">Preço:</label>
-        <input type="number" id="preco" name="preco " required>
-        <label for="estoque">Quantidade em estoque:</label>
-        <input type="number" id="estoque" name="estoque" required>
-        <label for="categoria">Categoria:</label>
-        <select name="categoria" id="categoria">
-            <option value="">Selecione</option>
-            <option value="rosto">Rosto</option>
-            <option value="Olhos">Olhos</option>
-            <option value="Labios">Lábios</option>
-            <option value="Pele">Pele</option>
-        </select>
-        <button>Pesquisar</button>
-    </form>
 
-    <section id="mercadoria">
-        <h2>Produtos cadastrados</h2>
-        <div id="lista-produto"></div>
-    </section>
+    <main>
+        
+        <p id="mensagem"></p>
+
+        <form id="form-cadastro">
+    
+            <label for="produto">Produto:</label>
+            <input type="text" id="produto" name="produto">
+    
+            <label for="preco">Preço:</label>
+            <input type="number" id="preco" name="preco">
+    
+            <label for="estoque">Quantidade em estoque:</label>
+            <input type="number" id="estoque" name="estoque">
+    
+            <label for="categoria">Categoria:</label>
+            <select name="categoria" id="categoria">
+                <option value="">Selecione</option>
+                <option value="rosto">Rosto</option>
+                <option value="olhos">Olhos</option>
+                <option value="labios">Lábios</option>
+                <option value="pele">Pele</option>
+            </select>
+    
+            <button type="submit">Cadastrar</button>
+    
+        </form>
+
+        <section id="mercadoria">
+            <h2>Produtos cadastrados</h2>
+            <div id="lista-produto"></div>
+        </section>
+    </main>
 
     <footer>    
         <p>Equipe: Ana Larissa, Mariana Pereira, Ingrid Steffany</p>
     </footer>
-
+    <script src="js/app.js" defer></script>
 </body>
 </html> 
