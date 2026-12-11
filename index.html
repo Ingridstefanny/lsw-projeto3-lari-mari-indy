@@ -6,24 +6,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Limake Store</title>
     <link rel="stylesheet" href="css.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
     <header>
         <h1>Limake Store</h1>
     </header>
-    <form action="/enviar">
-        <label for="nome">produto:</label>
+    <form action="/enviar" id="form-cadastro">
+        <label for="nome">Produto:</label>
         <input type="text" id="produto" name="produto" required>
-        <label for="preco">preço:</label>
+        <label for="preco">Preço:</label>
         <input type="number" id="preco" name="preco " required>
-        <label for="marca">marca:</label>
-        <input type="text" id="marca" name="marca" required>
         <label for="estoque">Quantidade em estoque:</label>
-        <input type="text" id="estoque" name="estoque" required>
-        <button>pesquisar</button>
+        <input type="number" id="estoque" name="estoque" required>
+        <label for="categoria">Categoria:</label>
+        <select name="categoria" id="categoria">
+            <option value="">Selecione</option>
+            <option value="rosto">Rosto</option>
+            <option value="Olhos">Olhos</option>
+            <option value="Labios">Lábios</option>
+            <option value="Pele">Pele</option>
+        </select>
+        <button>Pesquisar</button>
     </form>
-    <footer>
-        <p>Equipe: Ana Larissa, Mariana Pereira, Ingrid Steffane</p>
+
+    <section id="mercadoria">
+        <h2>Produtos cadastrados</h2>
+        <div id="lista-produto"></div>
+    </section>
+
+    <footer>    
+        <p>Equipe: Ana Larissa, Mariana Pereira, Ingrid Steffany</p>
     </footer>
+
 </body>
-</html>
+</html> 
