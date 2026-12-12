@@ -19,7 +19,7 @@ if (btnTema) {
         document.body.classList.toggle("tema-escuro");
         const escuro = document.body.classList.contains("tema-escuro");
         localStorage.setItem("tema", escuro ? "escuro" : "claro");
-        mostrarMensagem(escuro ? "Tema escuro ativado." : "Tema claro ativado.");
+        mostrarMensagem(escuro ? "Tema escuro ativado." : "Tema claro ativado.", "sucesso");
     });
 }
 

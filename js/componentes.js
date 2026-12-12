@@ -1,7 +1,4 @@
-
-function mostrarMensagem(texto, tipo) {
-    const mensagem = document.querySelector("#mensagem");
-
+function mostrarMensagem(texto, tipo = "sucesso") {
     mensagem.textContent = texto;
     mensagem.className = tipo;
 }
@@ -26,27 +23,29 @@ function criarCard(item) {
     card.dataset.id = item.id;
     card.dataset.categoria = item.categoria;
 
-    if (item.disponivel) {
-        card.classList.toggle("card--marcado", true);
-    }
+    card.classList.toggle("card--marcado", item.favorito);
 
     const nome = document.createElement("h3");
-    nome.textContent = item.nome;
+    nome.textContent = item.produto;
 
-    const descricao = document.createElement("p");
-    descricao.textContent = item.descricao;
+    const marca = document.createElement("p");
+    marca.textContent = `Marca: ${item.marca}`;
 
     const informacoes = document.createElement("p");
     informacoes.textContent = `Preço: R$ ${item.preco.toFixed(2)} | Estoque: ${item.estoque}`;
 
     const categoria = document.createElement("p");
-    categoria.textContent = item.categoria;
+    categoria.textContent = `Categoria: ${item.categoria}`;
 
-    const botaoAlternar = criarBotao("Alternar", "alternar", "btn-alternar");
+    const botaoAlternar = criarBotao(
+        item.favorito ? "Desfavoritar" : "Favoritar",
+        "alternar",
+        "btn-alternar"
+    );
     const botaoRemover = criarBotao("Remover", "remover", "btn-remover");
 
     card.appendChild(nome);
-    card.appendChild(descricao);
+    card.appendChild(marca);
     card.appendChild(informacoes);
     card.appendChild(categoria);
     card.appendChild(botaoAlternar);
@@ -57,14 +56,39 @@ function criarCard(item) {
 
 
 function renderizar(dados) {
-    const lista = document.querySelector("#lista-produto");
-
     lista.replaceChildren();
 
-    dados.forEach(function(item) {
+    dados.forEach(function (item) {
         const card = criarCard(item);
         lista.appendChild(card);
     });
 
     aplicarFiltros();
 }
+
+
+// ===== R06 - Ações nos cards com delegação =====
+lista.addEventListener("click", (event) => {
+    const botao = event.target.closest("button");
+    if (!botao) return;
+
+    const card = botao.closest(".card");
+    if (!card) return;
+
+    const id = Number(card.dataset.id);
+    const acao = botao.dataset.acao;
+
+    if (acao === "remover") {
+        itens = itens.filter((item) => item.id !== id);
+    } else if (acao === "alternar") {
+        const item = itens.find((item) => item.id === id);
+        if (item) {
+            item.favorito = !item.favorito;
+        }
+    } else {
+        return;
+    }
+
+    salvarItens(itens);
+    renderizar(itens);
+});

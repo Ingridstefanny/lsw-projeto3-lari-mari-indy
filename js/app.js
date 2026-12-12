@@ -1,15 +1,25 @@
+// ===== Mostrar / esconder o formulário =====
+btnCadastrar.addEventListener("click", () => {
+    formulario.classList.toggle("ativo");
+});
+
 // ===== R04 - Cadastro pelo formulário =====
 formulario.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const produto = formulario.produto.value.trim();
-    const marca = formulario.marca.value.trim();
-    const preco = Number(formulario.preco.value.trim());
-    const estoque = Number(formulario.estoque.value.trim());
-    const categoria = formulario.categoria.value;
+    const produto = formulario.elements.produto.value.trim();
+    const marca = formulario.elements.marca.value.trim();
+    const preco = Number(formulario.elements.preco.value.trim());
+    const estoque = Number(formulario.elements.estoque.value.trim());
+    const categoria = formulario.elements.categoria.value;
 
     if (produto === "" || marca === "") {
         mostrarMensagem("Preencha o nome do produto e a marca.", "erro");
+        return;
+    }
+
+    if (categoria === "") {
+        mostrarMensagem("Selecione uma categoria.", "erro");
         return;
     }
 

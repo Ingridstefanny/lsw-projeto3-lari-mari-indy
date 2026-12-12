@@ -1,4 +1,3 @@
-
 const ITENS_INICIAIS = [
     {
         id: 1,

@@ -45,7 +45,7 @@ header h1 {
     letter-spacing: -1px;
 }
 
-#bnt-tema {
+#btn-tema {
     background-color: var(--white);
     color: var(--berry);
     border: 1px solid var(--berry-border);
@@ -57,7 +57,7 @@ header h1 {
     transition: 0.3s;
 }
 
-#bnt-tema:hover {
+#btn-tema:hover {
     background-color: var(--blush);
 }
 
@@ -181,7 +181,7 @@ main {
 
 /* LISTA DE PRODUTOS */
 
-#lista-produto {
+#lista {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
@@ -189,7 +189,7 @@ main {
 
 /* CARTÕES DOS PRODUTOS */
 
-#lista-produto > div {
+#lista > .card {
     background-color: var(--white);
     border: 1px solid var(--berry-border);
     border-radius: 22px;
@@ -199,33 +199,33 @@ main {
     transition: 0.3s;
 }
 
-#lista-produto > div:hover {
+#lista > .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(121, 39, 71, 0.10);
 }
 
 /* TEXTOS DOS PRODUTOS */
 
-#lista-produto h3 {
+#lista h3 {
     color: var(--text);
     font-size: 19px;
     margin-bottom: 15px;
 }
 
-#lista-produto p {
+#lista p {
     color: var(--text-light);
     font-size: 14px;
     margin-bottom: 12px;
     line-height: 1.5;
 }
 
-#lista-produto strong {
+#lista strong {
     color: var(--berry);
 }
 
 /* BOTÕES DOS PRODUTOS */
 
-#lista-produto button {
+#lista button {
     padding: 12px 15px;
     border-radius: 11px;
     border: 1px solid var(--berry-border);
@@ -239,11 +239,11 @@ main {
     margin-right: 5px;
 }
 
-#lista-produto button:hover {
+#lista button:hover {
     background-color: var(--blush);
 }
 
-#lista-produto button:active {
+#lista button:active {
     transform: scale(0.97);
 }
 
@@ -266,7 +266,7 @@ footer {
         width: 90%;
     }
 
-    #lista-produto {
+    #lista {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -282,7 +282,7 @@ footer {
         font-size: 23px;
     }
 
-    #bnt-tema {
+    #btn-tema {
         padding: 11px 15px;
     }
 
@@ -299,11 +299,87 @@ footer {
         font-size: 25px;
     }
 
-    #lista-produto {
+    #lista {
         grid-template-columns: 1fr;
     }
 
     footer {
         padding: 20px 10px;
+    }
+}
+
+
+/* ===== BUSCA, FILTRO E CONTADOR ===== */
+
+#controles {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+#controles input,
+#controles select {
+    padding: 14px;
+    border: 1px solid var(--berry-border);
+    border-radius: 13px;
+    background-color: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#controles input {
+    flex: 1;
+}
+
+#controles input:focus,
+#controles select:focus {
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px var(--berry-light);
+}
+
+#contador {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* ===== CLASSES USADAS PELO JAVASCRIPT ===== */
+
+.oculto {
+    display: none;
+}
+
+.card--marcado {
+    border-color: var(--berry) !important;
+    background-color: var(--blush) !important;
+}
+
+#mensagem.erro {
+    color: #b3261e;
+}
+
+/* ===== TEMA ESCURO ===== */
+
+body.tema-escuro {
+    --ivory: #1e1218;
+    --white: #2b1a23;
+    --blush: #3a2230;
+    --berry: #e07aa3;
+    --berry-light: rgba(224, 122, 163, 0.18);
+    --berry-border: rgba(224, 122, 163, 0.25);
+    --text: #f5e6ed;
+    --text-light: #c9a9b8;
+}
+
+body.tema-escuro #btn-cadastrar,
+body.tema-escuro #form-cadastro button {
+    color: #1e1218;
+}
+
+@media (max-width: 600px) {
+    #controles {
+        flex-direction: column;
     }
 }
