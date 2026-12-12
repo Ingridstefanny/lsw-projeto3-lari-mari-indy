@@ -1,3 +1,309 @@
-h1 {
-    color: #792747;
+
+:root {
+    --berry: #792747;
+    --blush: #f7e8ed;
+    --ivory: #fffaf8;
+
+    --berry-light: rgba(121, 39, 71, 0.12);
+    --berry-border: rgba(121, 39, 71, 0.18);
+    --text: #321c27;
+    --text-light: #8c7880;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--ivory);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABEÇALHO */
+
+header {
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--ivory);
+    border-bottom: 1px solid var(--berry-border);
+}
+
+header h1 {
+    color: var(--berry);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+#bnt-tema {
+    background-color: var(--white);
+    color: var(--berry);
+    border: 1px solid var(--berry-border);
+    border-radius: 15px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#bnt-tema:hover {
+    background-color: var(--blush);
+}
+
+#btn-cadastrar {
+    background-color: var(--berry);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 25px;
+}
+
+#btn-cadastrar:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+main {
+    width: 82%;
+    max-width: 1300px;
+    margin: 65px auto;
+    flex: 1;
+}
+
+/* MENSAGEM */
+
+#mensagem {
+    color: var(--berry);
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* FORMULÁRIO */
+
+#form-cadastro {
+    display: none;
+    background-color: var(--white);
+    border: 1px solid var(--berry-border);
+    border-radius: 24px;
+    padding: 35px;
+    margin-bottom: 45px;
+    box-shadow: 0 8px 25px rgba(121, 39, 71, 0.05);
+    gap: 12px;
+}
+
+/* Classe para mostrar o formulário */
+
+#form-cadastro.ativo {
+    display: flex;
+    flex-direction: column;
+}
+
+#form-cadastro label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#form-cadastro input,
+#form-cadastro select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--berry-border);
+    border-radius: 13px;
+    background-color: var(--ivory);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#form-cadastro input:focus,
+#form-cadastro select:focus {
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px var(--berry-light);
+}
+
+/* BOTÃO CADASTRAR */
+
+#form-cadastro button {
+    background-color: var(--berry);
+    color: var(--white);
+    border: none;
+    border-radius: 13px;
+    padding: 16px;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#form-cadastro button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* CATÁLOGO */
+
+#mercadoria {
+    margin-top: 45px;
+}
+
+#mercadoria h2 {
+    color: var(--text);
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+/* LISTA DE PRODUTOS */
+
+#lista-produto {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* CARTÕES DOS PRODUTOS */
+
+#lista-produto > div {
+    background-color: var(--white);
+    border: 1px solid var(--berry-border);
+    border-radius: 22px;
+    overflow: hidden;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(121, 39, 71, 0.05);
+    transition: 0.3s;
+}
+
+#lista-produto > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(121, 39, 71, 0.10);
+}
+
+/* TEXTOS DOS PRODUTOS */
+
+#lista-produto h3 {
+    color: var(--text);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+#lista-produto p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+#lista-produto strong {
+    color: var(--berry);
+}
+
+/* BOTÕES DOS PRODUTOS */
+
+#lista-produto button {
+    padding: 12px 15px;
+    border-radius: 11px;
+    border: 1px solid var(--berry-border);
+    background-color: var(--ivory);
+    color: var(--berry);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 12px;
+    margin-right: 5px;
+}
+
+#lista-produto button:hover {
+    background-color: var(--blush);
+}
+
+#lista-produto button:active {
+    transform: scale(0.97);
+}
+
+/* RODAPÉ */
+
+footer {
+    width: 100%;
+    background-color: var(--blush);
+    color: var(--berry);
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    main {
+        width: 90%;
+    }
+
+    #lista-produto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    #bnt-tema {
+        padding: 11px 15px;
+    }
+
+    main {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    #form-cadastro {
+        padding: 22px;
+    }
+
+    #mercadoria h2 {
+        font-size: 25px;
+    }
+
+    #lista-produto {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        padding: 20px 10px;
+    }
 }
